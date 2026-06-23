@@ -1,0 +1,13 @@
+const mongoose = require("mongoose");
+// console.log("MongoDB URL: ", process.env.MONGO_URI);
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+
+    console.log("MongoDB Connected");
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+module.exports = connectDB;
